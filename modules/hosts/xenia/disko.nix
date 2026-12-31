@@ -25,13 +25,38 @@
                 label = "root";
                 size = "100%";
                 content = {
-                  type = "filesystem";
-                  format = "xfs";
-                  mountpoint = "/";
-                  mountOptions = [
-                    "defaults"
-                    "pquota"
-                  ];
+                  type = "btrfs";
+                  extraArgs = [ "-f" ];
+                  subvolumes = {
+                    "@" = {
+                      mountpoint = "/";
+                      mountOptions = [
+                        "relatime"
+                        "compress=zstd:3"
+                      ];
+                    };
+                    "@home" = {
+                      mountpoint = "/home";
+                      mountOptions = [
+                        "relatime"
+                        "compress=zstd:3"
+                      ];
+                    };
+                    "@nix" = {
+                      mountpoint = "/nix";
+                      mountOptions = [
+                        "relatime"
+                        "compress=zstd:3"
+                      ];
+                    };
+                    "@log" = {
+                      mountpoint = "/var/log";
+                      mountOptions = [
+                        "relatime"
+                        "compress=zstd:3"
+                      ];
+                    };
+                  };
                 };
               };
             }; # partitions

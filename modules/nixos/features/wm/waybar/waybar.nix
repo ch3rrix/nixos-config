@@ -8,7 +8,7 @@
     };
   };
 
-  flake.modules.nixos.wm =
+  flake.modules.nixos.wm_niri =
     {
       config,
       lib,

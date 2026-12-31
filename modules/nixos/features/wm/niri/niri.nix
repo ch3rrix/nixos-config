@@ -32,6 +32,8 @@
     {
       imports = [ self.modules.nixos.wm ];
 
+      custom.sessionCommand = "niri-session";
+
       programs.niri = {
         enable = true;
         package = niri';

@@ -48,10 +48,11 @@
           rebase.updateRefs = true;
           rerere.enabled = true;
           # tag.gpgSign = true;
-          url."git@github.com:".insteadOf = [
-            "gh:"
-            "https://github.com/"
-          ];
+          # Fetch over HTTPS so public repos (e.g. Noctalia plugins) need no SSH key.
+          url."git@github.com:" = {
+            insteadOf = "gh:";
+            pushInsteadOf = "https://github.com/";
+          };
           user.name = "Ruslan Rakshinsky";
           user.email = "ch3rrix.dev@gmail.com";
         };

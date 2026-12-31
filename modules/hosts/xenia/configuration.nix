@@ -3,7 +3,7 @@
 
   flake.modules.nixos.host_xenia = {
     imports = with self.modules.nixos; [
-      wm_niri
+      wm_umbriel
       games
       hardware_battery
       hardware_bluetooth

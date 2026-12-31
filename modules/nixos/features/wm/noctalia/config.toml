@@ -1,0 +1,170 @@
+[bar.default]
+background_opacity = 0.7
+start = ["launcher", "group:g1", "workspaces", "active_window", "group:g2", "group:g3"]
+center = ["clock", "privacy"]
+end = [
+  "tray",
+  "spacer_2",
+  "caffeine",
+  "notifications",
+  "bluetooth",
+  "clipboard",
+  "network",
+  "volume",
+  "brightness",
+  "battery",
+  "session",
+]
+margin_ends = "0%"
+padding = 12
+radius = 0
+radius_bottom_left = 10
+radius_bottom_right = 10
+shadow = false
+thickness = 24
+
+[[bar.default.capsule_group]]
+id = "g1"
+members = ["bar", "wallpaper", "wallhaven", "shaders-bar"]
+accordion = true
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+opacity = 1.0
+padding = 6.0
+
+[[bar.default.capsule_group]]
+id = "g2"
+members = ["sysmon", "power_profile"]
+accordion = true
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+opacity = 1.0
+padding = 6.0
+
+[[bar.default.capsule_group]]
+id = "g3"
+members = ["media", "audio_visualizer"]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+opacity = 1.0
+padding = 6.0
+
+[widget.active_window]
+empty_label = "Desktop :)"
+show_empty_label = true
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.clock]
+anchor = true
+format = "{:%a, %b %d %-I:%M:%S %p}"
+
+[widget.media]
+hide_when_no_media = true
+show_progress = true
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.shaders-bar]
+type = "barrulus/umbriel-shaders:shaders-bar"
+
+[widget.spacer_2]
+type = "spacer"
+
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
+
+[widget.workspaces]
+inactive_pill_size = 0.9
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[control_center]
+hidden_tabs = ["screen-time"]
+
+[desktop_widgets]
+enabled = false
+
+[dock]
+enabled = true
+background_opacity = 0.7
+magnification_scale = 2.0
+reserve_space = false
+shadow = false
+smart_auto_hide = true
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 660.0
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = true
+timeout = 900.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blurred_desktop = true
+
+[plugins]
+enabled = ["barrulus/umbriel-shaders", "noctalia/umbriel-companion", "noctalia/wallhaven"]
+
+[shell]
+date_format = "%a, %b %d"
+time_format = "{:%H:%M:%S}"
+polkit_agent = true
+settings_window_translucent = true
+
+[shell.animation]
+speed = 1.5
+
+[shell.launcher]
+compact = true
+
+[shell.panel]
+open_near_click_control_center = true
+open_near_click_session = true
+transparency_mode = "glass"
+
+[shell.screen_corners]
+enabled = true
+size = 10
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+# Noctalia generates the colours for these at runtime.
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4", "kcolorscheme", "umbriel"]
+community_ids = ["fzf", "gimp", "lazygit", "prismlauncher", "steam", "yazi"]
+
+[wallpaper]
+directory = "~/Pictures/wallpapers"
+
+[wallpaper.automation]
+enabled = true
+recursive = true

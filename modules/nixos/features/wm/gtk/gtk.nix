@@ -10,15 +10,11 @@
         gtk-icon-theme-name = ${icon-theme-name}
         gtk-application-prefer-dark-theme = true
       '';
-
-      css = import ./_theme.nix { inherit self; };
     in
     {
       hj.xdg.config.files = {
         "gtk-3.0/settings.ini".text = settings;
         "gtk-4.0/settings.ini".text = settings;
-        "gtk-3.0/gtk.css".text = css;
-        "gtk-4.0/gtk.css".text = css;
       };
 
       programs = {
@@ -43,5 +39,17 @@
       };
 
       environment.systemPackages = [ icon-theme-package ];
+    };
+
+  # On Umbriel, Noctalia generates gtk.css instead.
+  flake.modules.nixos.wm_niri =
+    let
+      css = import ./_theme.nix { inherit self; };
+    in
+    {
+      hj.xdg.config.files = {
+        "gtk-3.0/gtk.css".text = css;
+        "gtk-4.0/gtk.css".text = css;
+      };
     };
 }
