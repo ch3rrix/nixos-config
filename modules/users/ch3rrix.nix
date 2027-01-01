@@ -21,6 +21,7 @@ in
       imports = with homeManager; [
         git
         neovim
+        social
       ];
 
       programs.git.settings.user = {
