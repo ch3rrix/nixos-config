@@ -9,5 +9,7 @@
       hardware_bluetooth
       hardware_zram
     ];
+
+    networking.networkmanager.wifi.backend = "iwd";
   };
 }

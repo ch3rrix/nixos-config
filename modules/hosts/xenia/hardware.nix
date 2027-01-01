@@ -1,32 +1,18 @@
-{
-  flake.modules.nixos.host_xenia =
-    { config, lib, ... }:
-    let
-      inherit (config.custom.constants) system;
-      facterPath = ./facter.json;
-      hasFacter = builtins.pathExists facterPath;
-    in
-    {
-      boot = {
-        initrd.availableKernelModules = [
-          "xhci_pci"
-          "xhci_pci_renesas"
-          "sdhci_pci"
-          "thunderbolt"
-          "vmd"
-          "nvme"
-          "usb_storage"
-          "sd_mod"
-        ];
-        initrd.kernelModules = [ ];
-        kernelModules = [ "kvm-amd" ];
-        extraModulePackages = [ ];
-      };
+{ inputs, ... }: {
+  flake.modules.nixos.host_xenia = {
+    imports = [ inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-amd-gen2 ];
 
-      nixpkgs.hostPlatform = lib.mkDefault system;
+    hardware.facter.reportPath = ./facter.json;
+    # NetworkManager handles DHCP; facter would start dhcpcd next to it.
+    hardware.facter.detected.dhcp.enable = false;
+    hardware.enableAllFirmware = true;
 
-      hardware.enableAllFirmware = true;
-      hardware.facter.reportPath = lib.mkIf hasFacter facterPath;
-      hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableAllFirmware;
-    };
+    # Not covered by facter: booting from USB or SD, and Thunderbolt.
+    boot.initrd.availableKernelModules = [
+      "sdhci_pci"
+      "thunderbolt"
+      "usb_storage"
+      "sd_mod"
+    ];
+  };
 }
