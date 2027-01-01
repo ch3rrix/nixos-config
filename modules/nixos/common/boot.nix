@@ -2,7 +2,6 @@
   flake.modules.nixos.common = {
     boot = {
       initrd = {
-        systemd.enable = true;
         availableKernelModules = [ "uas" ];
       };
 
