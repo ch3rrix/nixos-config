@@ -1,5 +1,5 @@
 {
   flake.modules.nixos.programs_chrome = { pkgs, ... }: {
-    hj.packages = [ pkgs.google-chrome ];
+    hm.home.packages = [ pkgs.google-chrome ];
   };
 }

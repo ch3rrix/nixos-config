@@ -10,8 +10,7 @@
 
     custom.sessionCommand = "start-umbriel";
 
-    # Colours come from noctalia.toml, which Noctalia writes next to this file.
-    hj.xdg.config.files."umbriel/config.toml".text = ''
+    hm.xdg.configFile."umbriel/config.toml".text = ''
       ${builtins.readFile ./config.toml}
       [input.cursor]
       theme = "${self.cursor.theme}"

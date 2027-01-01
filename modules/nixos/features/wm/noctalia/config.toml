@@ -157,7 +157,6 @@ mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
-# Noctalia generates the colours for these at runtime.
 [theme.templates]
 builtin_ids = ["gtk3", "gtk4", "kcolorscheme", "umbriel"]
 community_ids = ["fzf", "gimp", "lazygit", "prismlauncher", "steam", "yazi"]

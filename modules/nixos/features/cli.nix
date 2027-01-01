@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.programs_cli = { pkgs, ... }: {
-    hj.packages = with pkgs; [
+    hm.home.packages = with pkgs; [
       _7zz
       cava
       chafa

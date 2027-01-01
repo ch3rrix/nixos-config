@@ -6,7 +6,7 @@
       style = "kvantum";
     };
 
-    hj.xdg.config.files = {
+    hm.xdg.configFile = {
       "Kvantum/Base16Kvantum/Base16Kvantum.kvconfig".text = import ./_theme-config.nix { inherit self; };
       "Kvantum/Base16Kvantum/Base16Kvantum.svg".text = import ./_theme-svg.nix { inherit self; };
       "Kvantum/kvantum.kvconfig".text = import ./_config.nix;

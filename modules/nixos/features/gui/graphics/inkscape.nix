@@ -1,5 +1,5 @@
 {
   flake.modules.nixos.programs_graphics = { pkgs, ... }: {
-    hj.packages = [ pkgs.inkscape ];
+    hm.home.packages = [ pkgs.inkscape ];
   };
 }

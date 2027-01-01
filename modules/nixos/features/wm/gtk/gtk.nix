@@ -1,55 +1,36 @@
 { self, ... }: {
-  flake.modules.nixos.wm =
-    { pkgs, lib, ... }:
-    let
-      icon-theme-name = "MoreWaita";
-      icon-theme-package = pkgs.morewaita-icon-theme;
-
-      settings = ''
-        [Settings]
-        gtk-icon-theme-name = ${icon-theme-name}
-        gtk-application-prefer-dark-theme = true
-      '';
-    in
-    {
-      hj.xdg.config.files = {
-        "gtk-3.0/settings.ini".text = settings;
-        "gtk-4.0/settings.ini".text = settings;
+  flake.modules.nixos.wm = { pkgs, lib, ... }: {
+    # Without a theme or extraCss, home-manager leaves gtk.css alone, so Noctalia can write it.
+    hm.gtk = {
+      enable = true;
+      gtk2.enable = false;
+      iconTheme = {
+        name = "MoreWaita";
+        package = pkgs.morewaita-icon-theme;
       };
-
-      programs = {
-        dconf = {
-          enable = lib.mkDefault true;
-          profiles = {
-            user = {
-              databases = [
-                {
-                  lockAll = false;
-                  settings = {
-                    "org/gnome/desktop/interface" = {
-                      icon-theme = icon-theme-name;
-                      color-scheme = "prefer-dark";
-                    };
-                  };
-                }
-              ];
-            };
-          };
-        };
-      };
-
-      environment.systemPackages = [ icon-theme-package ];
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+      gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
     };
 
-  # On Umbriel, Noctalia generates gtk.css instead.
+    programs.dconf = {
+      enable = lib.mkDefault true;
+      profiles.user.databases = [
+        {
+          lockAll = false;
+          settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+        }
+      ];
+    };
+  };
+
   flake.modules.nixos.wm_niri =
     let
       css = import ./_theme.nix { inherit self; };
     in
     {
-      hj.xdg.config.files = {
-        "gtk-3.0/gtk.css".text = css;
-        "gtk-4.0/gtk.css".text = css;
+      hm.gtk = {
+        gtk3.extraCss = css;
+        gtk4.extraCss = css;
       };
     };
 }

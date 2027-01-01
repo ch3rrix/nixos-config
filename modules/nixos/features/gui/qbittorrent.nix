@@ -1,5 +1,5 @@
 {
   flake.modules.nixos.programs_qbittorrent = { pkgs, ... }: {
-    hj.packages = [ pkgs.qbittorrent ];
+    hm.home.packages = [ pkgs.qbittorrent ];
   };
 }

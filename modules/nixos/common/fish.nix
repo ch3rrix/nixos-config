@@ -61,5 +61,7 @@
         };
 
       users.users.${user}.shell = pkgs.fish;
+
+      hm.programs.fish.enable = true;
     };
 }
