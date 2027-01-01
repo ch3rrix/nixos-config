@@ -25,8 +25,6 @@
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
-      networking.networkmanager.wifi.backend = "iwd";
-
       system.stateVersion = "26.11";
     };
 }
