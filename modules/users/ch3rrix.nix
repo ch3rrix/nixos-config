@@ -22,6 +22,9 @@ in
         git
         neovim
         social
+        graphics
+        office
+        shell
       ];
 
       programs.git.settings.user = {
