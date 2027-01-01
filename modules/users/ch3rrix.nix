@@ -25,12 +25,20 @@ in
         graphics
         office
         shell
+        sops
       ];
 
       programs.git.settings.user = {
         name = "ch3rrix";
         email = "ch3rrix.dev@gmail.com";
       };
+
+      sops.secrets.ch3rrix-personal = {
+        sopsFile = ../../secrets/ch3rrix-personal.json;
+        format = "binary";
+        path = "${config.home.homeDirectory}/.ssh/ch3rrix-personal";
+      };
+      home.file.".ssh/ch3rrix-personal.pub".source = ./ch3rrix-personal.pub;
 
       home.packages = with pkgs; [
         google-chrome
