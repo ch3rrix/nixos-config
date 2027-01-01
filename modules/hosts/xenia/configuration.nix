@@ -7,6 +7,8 @@
         (with config.flake.modules.nixos; [
           base
           desktop
+          desktop-plasma
+          keyring
           laptop
           zram
           systemd-boot
