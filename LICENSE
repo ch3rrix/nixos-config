@@ -1,3 +1,13 @@
+This license covers only the changes made by ch3rrix. It does not cover:
+
+- Code by Linus Ammon, from https://github.com/linusammon/nixos-config. It was
+  imported in the first commit of this repository, and parts of it remain in
+  the current files. The original has no license, so all rights to that code
+  stay with its author.
+- The Kvantum theme in modules/nixos/features/wm/qt, by Bluskript.
+
+--------------------------------------------------------------------------------
+
 Copyright (c) 2026 ch3rrix
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the " Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
