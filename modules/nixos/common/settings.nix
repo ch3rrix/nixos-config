@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.common =
-    { config, ... }:
+    { config, lib, ... }:
     let
       inherit (config.custom.constants) host;
     in
@@ -31,6 +31,6 @@
         };
       };
 
-      system.stateVersion = "26.05";
+      system.stateVersion = lib.mkForce "26.05";
     };
 }
