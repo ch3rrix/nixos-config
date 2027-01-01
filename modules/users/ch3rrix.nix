@@ -28,7 +28,7 @@ in
       ];
 
       programs.git.settings.user = {
-        name = "Ruslan Rakshinsky";
+        name = "ch3rrix";
         email = "ch3rrix.dev@gmail.com";
       };
 
